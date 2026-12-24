@@ -1,6 +1,6 @@
 /* Create the WickRoads schema in Turso and the staff (admin) account.
-   Run:  node server/seed.js            (creates missing tables and the staff account if needed)
-         node server/seed.js --force    (drops every table first, then creates the schema and staff account)
+   Run:  node seed.js            (creates missing tables and the staff account if needed)
+         node seed.js --force    (drops every table first, then creates the schema and staff account)
 
    The register starts empty: no sample users, vehicles, licences, fines or payments. */
 "use strict";
@@ -13,10 +13,12 @@ const db = require("./turso");
 
 const TODAY = () => new Date().toISOString().slice(0, 10);
 
-function hashPassword(password, salt) {
-  const s = salt || crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(password, s, 32).toString("hex");
-  return s + ":" + hash;
+/* Same format as cloud.js: pbkdf2$<iterations>$<salt hex>$<hash hex>. */
+const PBKDF2_ITER = 150000;
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.pbkdf2Sync(password, salt, PBKDF2_ITER, 32, "sha256");
+  return "pbkdf2$" + PBKDF2_ITER + "$" + salt.toString("hex") + "$" + hash.toString("hex");
 }
 
 async function ensureSchema() {

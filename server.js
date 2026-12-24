@@ -84,15 +84,28 @@ async function uniqueRego() {
   throw new Error("Could not allocate a registration number");
 }
 
-function hashPassword(password, salt) {
-  const s = salt || crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(password, s, 32).toString("hex");
-  return s + ":" + hash;
+/* Password hashes: "pbkdf2$<iterations>$<salt hex>$<hash hex>" (WebCrypto-compatible, used by js/cloud.js too).
+   Old "<salt hex>:<scrypt hash hex>" hashes are still accepted for verification. */
+const PBKDF2_ITER = 150000;
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.pbkdf2Sync(password, salt, PBKDF2_ITER, 32, "sha256");
+  return "pbkdf2$" + PBKDF2_ITER + "$" + salt.toString("hex") + "$" + hash.toString("hex");
 }
 function verifyPassword(password, stored) {
-  const parts = String(stored || "").split(":");
+  const s = String(stored || "");
+  if (s.indexOf("pbkdf2$") === 0) {
+    const p = s.split("$");
+    if (p.length !== 4) return false;
+    const iters = Number(p[1]);
+    if (!(iters > 0)) return false;
+    const a = crypto.pbkdf2Sync(password, Buffer.from(p[2], "hex"), iters, 32, "sha256");
+    const b = Buffer.from(p[3], "hex");
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  }
+  const parts = s.split(":");
   if (parts.length !== 2) return false;
-  const a = Buffer.from(hashPassword(password, parts[0]).split(":")[1], "hex");
+  const a = crypto.scryptSync(password, parts[0], 32);
   const b = Buffer.from(parts[1], "hex");
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }

@@ -30,8 +30,10 @@ The register starts empty: there are no sample or demo accounts, vehicles, licen
 Users create their own accounts on the Create account page, and staff issue fines from the
 staff page (`admin.html`).
 
-The site is plain HTML, CSS and JavaScript served by a small zero-dependency Node server
-(`server.js`). All records live in a **Turso (libSQL)** database, reached through its HTTP API.
+The site is plain HTML, CSS and JavaScript. All records live in a **Turso (libSQL)** database,
+reached through its HTTP API. The pages talk to the database directly through `js/cloud.js`, so
+the portal works on any web host that serves files (such as GitHub Pages). `server.js` is a
+small optional zero-dependency Node server that serves the same files and API on your computer.
 There are no npm dependencies to install and no build step.
 
 ## Pages
@@ -52,17 +54,21 @@ There are no npm dependencies to install and no build step.
 ## How it works
 
 ```
-Browser (HTML/CSS/JS)  ──/api/*──>  server.js (Node)  ──/v2/pipeline──>  Turso (libSQL)
+Browser (pages + js/cloud.js)  ──/v2/pipeline──>  Turso (libSQL)
+Optional: node server.js  ──>  same files + the same API locally
 ```
 
-- `server.js` serves the static site and the JSON API under `/api/*`. Static serving is limited
-  to the root `*.html` pages and the `css/`, `js/` and `assets/` folders — secrets and server
-  files are never served.
+- `js/cloud.js` is the browser database layer. It catches the page's `/api/*` requests and runs
+the same rules as `server.js` against Turso. It holds the database address and key.
+- `server.js` (optional, local) serves the static site and the JSON API under `/api/*`. Static
+  serving is limited to the root `*.html` pages and the `css/`, `js/` and `assets/` folders —
+  secrets and server files are never served.
 - `server/turso.js` is a small hand-written client for the Turso HTTP pipeline API.
 - `server/schema.sql` defines the tables: `users`, `sessions`, `vehicles`, `licences`, `fines`,
   `payments`, `applications`, `messages`, `notifications`.
 - `server/seed.js` creates the schema and the staff account. It adds no users or records.
-- Accounts use scrypt password hashes and cookie sessions (`wr_session`, HttpOnly, SameSite=Lax).
+- Accounts and staff use PBKDF2 password hashes. Session tokens are kept in `localStorage`
+  (`wr_session` and `wr_admin`); the optional Node server uses cookies instead.
 - The frontend calls the API with `js/store.js`; `js/app.js` holds the page logic and the full
   application forms; `js/account.js` holds sign in, registration and the dashboard.
 
@@ -134,41 +140,42 @@ gh repo create wickroads --public --source=. --push
 `.gitignore` excludes `.env` (your Turso token), `node_modules/` and log files. Never commit
 your token.
 
-### Hosting (important: not GitHub Pages)
+### Hosting (static hosting such as GitHub Pages works)
 
-GitHub Pages only sends files. It cannot run `server.js`. On GitHub Pages every form and sign-in
-(`POST /api/...`) answers with HTTP 405 and the page shows "Something went wrong (405)".
+The portal runs with no Node server. `js/cloud.js` is loaded on every page. It takes the
+`/api/...` calls from the page code and sends them straight to the Turso database over HTTPS.
+That works on GitHub Pages and on any web host that serves files.
 
-Use a Node host for the whole portal (pages plus API). The repository must have **the contents of
-this folder at the repo root** (`index.html`, `js/`, `css/`, `assets/`, `server.js`, `server/`,
-`package.json`, `render.yaml`). Delete old loose copies of `app.js`, `store.js`, `server.js`
+**Security note.** The Turso database address and access key are written in `js/cloud.js`.
+Anyone who opens that file can see them and can read, change or delete all portal data.
+This is the trade-off for having no server. The staff sign-in and account passwords are
+checked in the browser, so they keep honest users apart but they are not real security.
+Keep a backup of the database in Turso (database page → **Backups** or `turso db dump`).
+
+To rotate the key, create a new token in the Turso dashboard and replace the `token:` line at
+the top of `js/cloud.js` (or run `node server/seed.js --force` locally to reset the tables and
+the staff account after changing `.env`).
+
+**Upload to GitHub Pages:** put the contents of this folder at the repo root (`index.html`,
+`js/`, `css/`, `assets/`, ...). Delete old loose copies of `app.js`, `store.js`, `server.js`
 and similar files at the repo root if they are there.
 
-**Render (free plan), with the included `render.yaml`:**
-
-1. Push the repository to GitHub.
-2. In Render: **New → Blueprint**, pick the repository. Render reads `render.yaml`.
-3. Enter the values for `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_EMAIL` and
-   `ADMIN_PASSWORD` when Render asks. `HOST=0.0.0.0` is already set in `render.yaml`.
-4. Deploy. The build runs `npm run init-db`, which creates missing tables and the staff account
-   but adds no users or records. The portal is then at `https://<service>.onrender.com`.
-
-The free plan sleeps after 15 minutes without visitors, so the first load can take about a minute.
-For other Node hosts: build command `npm run init-db` (or run it once yourself), start command
-`npm start`, and `HOST=0.0.0.0` if the host requires an outside-facing address.
-`PORT` is set by the host; the server reads it from the environment. The server listens on
-`127.0.0.1` by default locally.
-
-To rotate access, create a new token in the Turso dashboard and update `TURSO_AUTH_TOKEN`, or
-use "Invalidate All Tokens" on the database page.
+**Optional: Node hosting.** To keep the key off the public pages, host the same folder on a
+Node host (for example Render, free plan). The included `render.yaml` is a Blueprint: push the
+repo, then in Render choose **New → Blueprint**, pick the repo, and enter `TURSO_DATABASE_URL`,
+`TURSO_AUTH_TOKEN`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The build runs `npm run init-db`.
+`server.js` still reads `HOST` (default `127.0.0.1`) and `PORT` (default `8127`).
+Note: the pages always use `js/cloud.js`, so with the current setup the database key is still
+in the page files; Node hosting only adds the `server.js` API for other tools.
 
 ## Structure
 
 ```
 index.html, registrations.html, licences.html, fines.html, online-services.html,
-help.html, login.html, register.html, dashboard.html
+help.html, login.html, register.html, dashboard.html, admin.html   web pages
 css/styles.css           all styling (palette from the WickRoads logo)
 js/data.js               fee tables and road alerts (public, display only)
+js/cloud.js              browser database layer: /api/* handled in the page (Turso key inside)
 js/store.js              API client (fetch wrapper + helpers)
 js/site.js               shared header, footer, search, toast, checkout modal, icons
 js/app.js                page logic: registrations (check, renew, new, transfer, cancel),
@@ -176,7 +183,7 @@ js/app.js                page logic: registrations (check, renew, new, transfer,
 js/account.js            sign in, create account, dashboard
 js/admin.js              staff sign in and issue-fine page (admin.html)
 assets/                  transparent logo set and favicons
-server.js                Node server: static site + JSON API
+server.js                optional Node server: static site + JSON API
 server/turso.js          minimal Turso (libSQL HTTP pipeline) client
 server/env.js            .env loader
 server/schema.sql        database schema
@@ -189,6 +196,6 @@ render.yaml              Render blueprint (free Node web service)
 ## Logos
 
 The supplied WickRoads artwork was trimmed and its white background removed, so every file has
-a transparent background: `assets/logo-horizontal.png` (header), `assets/logo-horizontal-white.png`
-(dark footer), `assets/logo-stacked.png` (social card), `assets/w-mark.png` (mark),
-`assets/w-mark-256.png`, `assets/w-mark-512.png`, `assets/favicon.png` and `assets/favicon-32.png`.
+a transparent background: `logo-horizontal.png` (header), `logo-horizontal-white.png`
+(dark footer), `logo-stacked.png` (social card), `w-mark.png` (mark),
+`w-mark-256.png`, `w-mark-512.png`, `favicon.png` and `favicon-32.png`.
