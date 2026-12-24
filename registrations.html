@@ -153,11 +153,11 @@
             </div>
             <div class="form-row">
               <div class="field"><label for="nEmail">Email address <span class="req">*</span></label><input class="input" id="nEmail" name="email" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="nPhone">Phone number <span class="req">*</span></label><input class="input" id="nPhone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" required></div>
+              <div class="field"><label for="nPhone">Phone number <span class="req">*</span></label><input class="input" id="nPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 06 4821 0117" required></div>
             </div>
             <div class="form-row">
               <div class="field"><label for="nDob">Date of birth <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="nDob" name="dob" type="date"></div>
-              <div class="field"><label for="nAddress">Residential address <span class="req">*</span></label><input class="input" id="nAddress" name="address" autocomplete="street-address" placeholder="Street, town, postcode" required></div>
+              <div class="field"><label for="nAddress">Residential address <span class="req">*</span></label><input class="input" id="nAddress" name="address" autocomplete="street-address" placeholder="Street, town, state" required></div>
             </div>
           </div>
 
@@ -204,7 +204,7 @@
               <label for="nConcession">Concession</label>
               <select class="input" id="nConcession" name="concession">
                 <option value="none">No concession</option>
-                <option value="seniors">Greenwick Seniors Card — 50% off</option>
+                <option value="seniors">Greenwick Seniors Concession — 50% off</option>
               </select>
             </div>
           </div>
@@ -273,11 +273,11 @@
               </div>
               <div class="form-row">
                 <div class="field"><label for="tEmail">Email address <span class="req">*</span></label><input class="input" id="tEmail" name="newEmail" type="email" autocomplete="off" required></div>
-                <div class="field"><label for="tPhone">Phone number <span class="req">*</span></label><input class="input" id="tPhone" name="newPhone" type="tel" placeholder="04XX XXX XXX" required></div>
+                <div class="field"><label for="tPhone">Phone number <span class="req">*</span></label><input class="input" id="tPhone" name="newPhone" type="tel" placeholder="e.g. 06 4821 0117" required></div>
               </div>
               <div class="form-row">
                 <div class="field"><label for="tLicence">Driver licence number <span class="muted" style="font-weight:400">(optional)</span></label><input class="input upper" id="tLicence" name="newLicence" placeholder="GW-000-000" maxlength="12"></div>
-                <div class="field"><label for="tAddress">Residential address <span class="req">*</span></label><input class="input" id="tAddress" name="newAddress" autocomplete="off" placeholder="Street, town, postcode" required></div>
+                <div class="field"><label for="tAddress">Residential address <span class="req">*</span></label><input class="input" id="tAddress" name="newAddress" autocomplete="off" placeholder="Street, town, state" required></div>
               </div>
             </div>
 
@@ -343,7 +343,7 @@
               <p class="small muted" id="cancelRefundNote" style="margin-bottom:12px"></p>
               <div class="form-row">
                 <div class="field"><label for="cAccName">Account name <span class="req">*</span></label><input class="input" id="cAccName" name="refundName" autocomplete="off"></div>
-                <div class="field"><label for="cBsb">BSB <span class="req">*</span></label><input class="input" id="cBsb" name="bsb" inputmode="numeric" placeholder="e.g. 062-000" pattern="\d{3}-?\d{3}" title="6 digits, for example 062-000" maxlength="7"></div>
+                <div class="field"><label for="cBsb">Bank branch code <span class="req">*</span></label><input class="input" id="cBsb" name="bsb" inputmode="numeric" placeholder="6 digits, e.g. 611000" pattern="\d{3}-?\d{3}" title="6 digits, for example 611000" maxlength="7"></div>
               </div>
               <div class="field" style="max-width:340px"><label for="cAcc">Account number <span class="req">*</span></label><input class="input" id="cAcc" name="accountNumber" inputmode="numeric" placeholder="6 to 10 digits" pattern="\d{6,10}" title="6 to 10 digits"></div>
             </div>
@@ -374,7 +374,7 @@
           <div>
             <p class="eyebrow">Fees and charges</p>
             <h2>Registration fees</h2>
-            <p>Fees in Greenwick dollars (G$). Concessions of 50% apply for Greenwick Seniors Card holders.</p>
+            <p>Fees in Greenwick dollars (G$, ISO code GUD). Concessions of 50% apply for Greenwick Seniors Concession holders.</p>
           </div>
         </div>
         <div class="table-wrap">

@@ -1,9 +1,30 @@
 # WickRoads — Greenwick road agency online portal
 
-The official online portal of **WickRoads**, the registration, licensing and fines agency of the
-**Micronation of Greenwick**. Every registration task is a full online form: register a new
+The official online portal of **WickRoads**, the roads and transport agency of the
+**Commonwealth of Greenwick**. Every registration task is a full online form: register a new
 vehicle, renew, transfer, cancel, check status, manage a licence, pay a fine, set up a payment
 plan or nominate another driver.
+
+## About Greenwick (facts used in this portal)
+
+Greenwick is a micronation, not part of Australia. Facts follow the Commonwealth of Greenwick
+government portal (<https://greenwickgov.github.io/greenwick-parliament/>) and the Greenwick Wiki:
+
+- Official name: **Commonwealth of Greenwick** (founded 2023 as Veridonia, renamed Greenwick in 2024).
+- Territory: described as an island Commonwealth off the coast of Belize.
+- Capital: **Elderview** (State of Eldermoor, Central Highlands region).
+- States: **Eldermoor** (Central Highlands), **Westmarch** (Western Frontier), **Northwell** (Northern Ranges).
+- Provinces: Riverbend, Silverplain, Westerland Coast (Westmarch); Greystone, Moortown, Fernshire
+  (Eldermoor); **Northbridge**, Greenpine, Coldwater (Northwell).
+- Principal centres used in the portal: **Elderview**, **Clearwater**, **Northbridge**, Oakridge,
+  Kingsport, Greystone, Winton Bay and Briarwood.
+- Currency: the Greenwick Dollar, symbol **G$** (ISO code GUD), issued by the Central Bank of Greenwick.
+- Head of State: His Majesty King Ashton I. Head of Government: Prime Minister Hon Sean Mannix MP.
+- Transport: the National Rail Line links all three states; Elderview Civic Airport serves the capital.
+
+Place names in sample data, road alerts and service centres use these real Greenwick places
+(Clearwater, Northbridge, Elderview, Oakridge, Kingsport). Sample fines and fees are portal
+examples, not government figures.
 
 The site is plain HTML, CSS and JavaScript served by a small zero-dependency Node server
 (`server.js`). All records live in a **Turso (libSQL)** database, reached through its HTTP API.
@@ -22,6 +43,7 @@ There are no npm dependencies to install and no build step.
 | `login.html` | Sign in to My WickRoads (username or email) |
 | `register.html` | Create a My WickRoads account |
 | `dashboard.html` | Account dashboard: overview, vehicles, licence, fines, payments, profile |
+| `admin.html` | **Staff page**: sign in with a staff account and issue infringement notices (fines) |
 
 ## How it works
 
@@ -55,6 +77,8 @@ Browser (HTML/CSS/JS)  ──/api/*──>  server.js (Node)  ──/v2/pipeline
 | `GET /api/licences/:no`, `POST /api/licences/renew`, `/replace` | Licence lookup, renew, replace |
 | `GET /api/fines?q=`, `POST /api/fines/:id/pay`, `/plan`, `/nominate` | Fines: search, pay, payment plan, nominate |
 | `POST /api/contact` | Contact message (saved to `messages`) |
+| `POST /api/admin/login`, `/logout`, `GET /api/admin/me` | Staff session (separate cookie `wr_admin`) |
+| `GET /api/admin/fines`, `POST /api/admin/fines` | Staff: list recent fines and issue a new fine |
 
 ## Run it locally
 
@@ -69,6 +93,17 @@ Requirements: Node.js 18 or newer (no `npm install` needed) and a Turso database
 4. Open <http://127.0.0.1:8127/>
 
 Other scripts: `npm run reset-db` drops every table and seeds the sample records again.
+
+### Staff account (issue fines)
+
+The staff page at <http://127.0.0.1:8127/admin.html> issues infringement notices. To create the staff
+account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` and run `npm run init-db`. The password is
+stored only as a scrypt hash in the `admins` table; `.env` is gitignored and not in the zip.
+
+On the staff page, enter a registration number that exists in the register, the offence, the amount
+and the due date. The server issues the next free `GW-#####` fine number. If the vehicle's owner has
+a linked My WickRoads account, the new notice and a notification appear in their dashboard at once.
+Anyone can then find the fine on the Fines page by its fine number or registration.
 
 `seed.js` only adds sample data when the `users` table is empty, so it is safe to run on an
 existing database. Use `--force` only when you want to wipe all records.
@@ -126,6 +161,7 @@ js/site.js               shared header, footer, search, toast, checkout modal, i
 js/app.js                page logic: registrations (check, renew, new, transfer, cancel),
                          licences, fines, help
 js/account.js            sign in, create account, dashboard
+js/admin.js              staff sign in and issue-fine page (admin.html)
 assets/                  transparent logo set and favicons
 server.js                Node server: static site + JSON API
 server/turso.js          minimal Turso (libSQL HTTP pipeline) client

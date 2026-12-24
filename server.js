@@ -183,6 +183,32 @@ async function getUser(req) {
   );
 }
 
+/* Staff (admin) session helpers — separate cookie wr_admin, separate table. */
+async function getAdmin(req) {
+  const token = parseCookies(req.headers.cookie || "").wr_admin;
+  if (!token) return null;
+  return await db.one(
+    "SELECT a.* FROM admin_sessions s JOIN admins a ON a.id = s.admin_id WHERE s.token = ? AND s.expires_at >= ?",
+    [token, todayISO()]
+  );
+}
+async function createAdminSession(res, adminId) {
+  const token = crypto.randomBytes(24).toString("hex");
+  const now = todayISO();
+  const exp = todayISO(new Date(Date.now() + SESSION_DAYS * 86400000));
+  await db.run("INSERT INTO admin_sessions (token, admin_id, created_at, expires_at) VALUES (?,?,?,?)", [token, adminId, now, exp]);
+  res.setHeader("Set-Cookie", "wr_admin=" + token + "; HttpOnly; Path=/; SameSite=Lax; Max-Age=" + (SESSION_DAYS * 86400));
+  return token;
+}
+async function uniqueFineId() {
+  for (let i = 0; i < 30; i++) {
+    const id = "GW-" + String(Math.floor(10000 + Math.random() * 89999));
+    const hit = await db.one("SELECT id FROM fines WHERE id = ?", [id]);
+    if (!hit) return id;
+  }
+  throw new Error("Could not allocate a fine number");
+}
+
 function sessionCookie(token, maxAgeSeconds) {
   return "wr_session=" + token + "; HttpOnly; Path=/; SameSite=Lax; Max-Age=" + maxAgeSeconds;
 }
@@ -509,7 +535,7 @@ async function handleApi(req, res, url) {
       ? { accountName: String(b.refundName || "").trim(), bsb: String(b.bsb || "").trim(), accountNumber: String(b.accountNumber || "").trim() }
       : null;
     if (refund > 0 && (!refundDetails.accountName || !/^\d{3}-?\d{3}$/.test(refundDetails.bsb) || !/^\d{6,10}$/.test(refundDetails.accountNumber))) {
-      return fail(res, 400, "Enter the refund account name, a 6-digit BSB and an account number to receive the refund.");
+      return fail(res, 400, "Enter the refund account name, a 6-digit bank branch code and an account number to receive the refund.");
     }
     await db.run("UPDATE vehicles SET status = 'cancelled', odometer = ? WHERE rego_key = ?", [odometer, key]);
     const reference = await addApplication("cancellation", veh.rego, user ? user.id : null, {
@@ -659,6 +685,73 @@ async function handleApi(req, res, url) {
     const reference = newRef("MSG");
     await db.run("INSERT INTO messages (reference, name, email, topic, message, created_at) VALUES (?,?,?,?,?,?)", [reference, name, email, topic, message, todayISO()]);
     return json(res, 201, { reference: reference });
+  }
+
+  /* ---- staff (admin): sign in and issue fines ---- */
+  if (method === "POST" && pathname === "/api/admin/login") {
+    const email = String(body.email || "").trim().toLowerCase();
+    const password = String(body.password || "");
+    if (!email || !password) return fail(res, 400, "Enter your staff email and password.");
+    const admin = await db.one("SELECT * FROM admins WHERE lower(email) = ?", [email]);
+    if (!admin || !verifyPassword(password, admin.password_hash)) return fail(res, 401, "That staff email and password do not match a WickRoads staff account.");
+    await createAdminSession(res, admin.id);
+    return json(res, 200, { admin: { email: admin.email } });
+  }
+
+  if (method === "POST" && pathname === "/api/admin/logout") {
+    const token = parseCookies(req.headers.cookie || "").wr_admin;
+    if (token) await db.run("DELETE FROM admin_sessions WHERE token = ?", [token]);
+    res.setHeader("Set-Cookie", "wr_admin=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0");
+    return json(res, 200, { ok: true });
+  }
+
+  if (method === "GET" && pathname === "/api/admin/me") {
+    const admin = await getAdmin(req);
+    return json(res, 200, { admin: admin ? { email: admin.email } : null });
+  }
+
+  if (seg[0] === "api" && seg[1] === "admin" && seg[2] === "fines") {
+    const admin = await getAdmin(req);
+    if (!admin) return fail(res, 401, "Sign in with a staff account first.");
+
+    if (method === "GET") {
+      const rows = await db.all("SELECT * FROM fines ORDER BY date DESC, id DESC LIMIT 100");
+      return json(res, 200, { fines: rows.map(fineOut) });
+    }
+
+    if (method === "POST") {
+      const b = body;
+      const key = normalizeRego(b.rego);
+      const veh = key ? await db.one("SELECT * FROM vehicles WHERE rego_key = ?", [key]) : null;
+      if (!veh) return fail(res, 404, "No Greenwick registration found for that number. Register the vehicle before you issue a fine.");
+      const offence = String(b.offence || "").trim();
+      const code = String(b.code || "").trim().toUpperCase();
+      const location = String(b.location || "").trim();
+      const officer = String(b.officer || "").trim();
+      const date = String(b.date || "").trim();
+      const time = String(b.time || "").trim();
+      const due = String(b.due || "").trim();
+      const amount = round2(Number(b.amount));
+      const demerit = Number(b.demerit || 0);
+      if (!offence) return fail(res, 400, "Describe the offence.");
+      if (offence.length > 200) return fail(res, 400, "Keep the offence description under 200 characters.");
+      if (code.length > 12) return fail(res, 400, "The offence code is too long.");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayISO()) return fail(res, 400, "Enter the date of the offence (today or earlier).");
+      if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return fail(res, 400, "Enter the time as HH:MM (24 hour).");
+      if (!(amount > 0) || amount > 100000) return fail(res, 400, "Enter the fine amount in Greenwick dollars (greater than 0).");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || due < date) return fail(res, 400, "Enter a due date on or after the offence date.");
+      if (!isInt(demerit, 0, 20)) return fail(res, 400, "Enter demerit points from 0 to 20.");
+      const id = await uniqueFineId();
+      await db.run(
+        "INSERT INTO fines (id, rego, rego_key, code, offence, date, time, location, amount, due, demerit, officer, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        [id, veh.rego, key, code, offence, date, time, location, amount, due, demerit, officer, "unpaid"]
+      );
+      if (veh.owner_user_id) {
+        await addNotification(veh.owner_user_id, "New infringement notice " + id + " for " + veh.rego + ": " + offence + ". Amount G$" + amount.toFixed(2) + ", due " + due + ".");
+      }
+      const fresh = await db.one("SELECT * FROM fines WHERE id = ?", [id]);
+      return json(res, 201, { fine: fineOut(fresh), ownerNotified: !!veh.owner_user_id });
+    }
   }
 
   return fail(res, 404, "Unknown API endpoint.");
