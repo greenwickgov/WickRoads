@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My WickRoads | WickRoads</title>
+  <meta name="description" content="Your My WickRoads dashboard: vehicles, licence, fines, payments and profile.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="dash" id="dashboard">
+      <aside class="dash-side">
+        <div class="dash-user" id="sideUser"></div>
+        <nav class="dash-nav" aria-label="Account">
+          <button type="button" data-tab="overview" class="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5.5 9.5V20h13V9.5"/></svg>
+            Overview
+          </button>
+          <button type="button" data-tab="vehicles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v2.5M19 16v2.5M3 15v-3l2-5h14l2 5v3h-2M3 15h18"/><circle cx="7.5" cy="15" r="1.6"/><circle cx="16.5" cy="15" r="1.6"/></svg>
+            Vehicles
+          </button>
+          <button type="button" data-tab="licence">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11.5" r="2"/><path d="M5.5 16c.5-1.3 1.6-2 3-2s2.5.7 3 2M14.5 10h4M14.5 13.5h4"/></svg>
+            Licence
+          </button>
+          <button type="button" data-tab="fines">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.7-2.2-2.7-5-2.7s-5 .9-5 2.7 2 2.4 5 3 5 1.3 5 3.2-2.2 2.8-5 2.8-5-1-5-2.8"/></svg>
+            Fines
+          </button>
+          <button type="button" data-tab="payments">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+            Payments
+          </button>
+          <button type="button" data-tab="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            Profile &amp; settings
+          </button>
+          <button type="button" class="signout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h5v16h-5M15 8l4 4-4 4M9 12h10"/></svg>
+            Sign out
+          </button>
+        </nav>
+        <div class="card-soft small" style="margin-top:18px;padding:14px 16px">
+          <strong>Official portal</strong><br>Your records are stored securely in the WickRoads register. Payments you make appear in Payments.
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <section class="dash-panel active" id="panel-overview" aria-live="polite"></section>
+        <section class="dash-panel" id="panel-vehicles" aria-live="polite"></section>
+        <section class="dash-panel" id="panel-licence" aria-live="polite"></section>
+        <section class="dash-panel" id="panel-fines" aria-live="polite"></section>
+        <section class="dash-panel" id="panel-payments" aria-live="polite"></section>
+        <section class="dash-panel" id="panel-profile" aria-live="polite"></section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/account.js" defer></script>
+</body>
+</html>

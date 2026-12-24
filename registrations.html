@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle registrations | WickRoads</title>
+  <meta name="description" content="Check, renew, register, transfer or cancel a vehicle registration online in Greenwick.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="registrations">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Registrations</span></nav>
+        <p class="eyebrow">Registrations</p>
+        <h1>Vehicle registrations, permits and plates</h1>
+        <p class="lede">Everything to do with a Greenwick registration, online: check a registration, renew it, register a new vehicle, transfer ownership or cancel it.</p>
+      </div>
+    </section>
+
+    <!-- CHECK -->
+    <section class="section" id="check" style="padding-bottom:28px">
+      <div class="container">
+        <div class="grid-sidebar">
+          <div class="lookup">
+            <h2 style="margin-bottom:6px">Check registration status</h2>
+            <p class="muted small" style="margin-bottom:16px">Free tool. See if a Greenwick registration is current, expired or cancelled, and check the vehicle details.</p>
+            <form id="regoLookup" class="lookup-row" novalidate>
+              <div class="field">
+                <label for="regoInput">Registration number</label>
+                <input class="input upper" id="regoInput" placeholder="e.g. GWX 482" maxlength="10" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Check status</button>
+            </form>
+            <div class="demo-hint">Sample registrations: <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button> (current) · <button type="button" class="demo-link" data-rego="GWV903">GWV 903</button> (expired) · <button type="button" class="demo-link" data-rego="GWN226">GWN 226</button> (cancelled)</div>
+            <div class="result" id="regoResult" aria-live="polite"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3>What the status means</h3>
+              <dl class="kv">
+                <dt><span class="badge badge-green">Current</span></dt><dd style="font-weight:400;font-size:14px;text-align:left">The vehicle may be driven on Greenwick roads until the expiry date.</dd>
+                <dt><span class="badge badge-red">Expired</span></dt><dd style="font-weight:400;font-size:14px;text-align:left">The registration has lapsed. Renew it before driving.</dd>
+                <dt><span class="badge badge-grey">Cancelled</span></dt><dd style="font-weight:400;font-size:14px;text-align:left">The registration is closed. The vehicle must be registered again.</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Buying a used car?</h3>
+              <p class="small muted">A WickRoads Vehicle Report shows registration, odometer and inspection history for a Greenwick vehicle.</p>
+              <a class="link-arrow" href="index.html#report">About the vehicle report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RENEW -->
+    <section class="section" id="renew" style="padding-top:28px">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Renew or pay</p>
+            <h2>Renew your registration</h2>
+            <p>Renew online in three steps. Choose 3, 6 or 12 months and pay by card.</p>
+          </div>
+        </div>
+        <div class="lookup" id="renewFlow">
+          <div class="steps" id="renewSteps"></div>
+          <form id="renewLookup" class="lookup-row" novalidate>
+            <div class="field">
+              <label for="renewRego">Registration number</label>
+              <input class="input upper" id="renewRego" placeholder="e.g. GWX 482" maxlength="10" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Find registration</button>
+          </form>
+          <div class="demo-hint">Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button> (current), <button type="button" class="demo-link" data-rego="GWV903">GWV 903</button> (expired) or <button type="button" class="demo-link" data-rego="GWN226">GWN 226</button> (cancelled).</div>
+          <div class="result" id="renewBody" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGER CARDS -->
+    <section class="section section-white" id="manage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Manage registrations</p>
+            <h2>New, transfer and cancel — all online</h2>
+            <p>No forms to post and no queue. Complete the full application below and get your answer straight away.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+            <h3>New registration</h3>
+            <p class="small muted">Register a car, motorcycle, trailer or utility for the first time in Greenwick.</p>
+            <ul class="list-bullets">
+              <li>Have your proof of ownership and Greenwick address ready.</li>
+              <li>Enter the vehicle details, VIN and engine number.</li>
+              <li>Pay the registration fee online and get your new registration number on the spot.</li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="#new">Start a new registration</a>
+          </div>
+          <div class="card">
+            <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span>
+            <h3>Transfer a registration</h3>
+            <p class="small muted">Bought or sold a vehicle? Move the registration into the new owner's name within 14 days.</p>
+            <ul class="list-bullets">
+              <li>Enter the registration and the new owner's details.</li>
+              <li>The seller signs the declaration online.</li>
+              <li>Pay the G$34.50 transfer fee and the registration moves straight away.</li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="#transfer">Start a transfer</a>
+          </div>
+          <div class="card">
+            <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></span>
+            <h3>Cancel a registration</h3>
+            <p class="small muted">Sold, written off or off the road? Cancel the registration and claim any refund online.</p>
+            <ul class="list-bullets">
+              <li>Cancelled vehicles cannot be driven or renewed.</li>
+              <li>Unused full months are refunded to your bank account.</li>
+              <li>Return the number plates within 14 days.</li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="#cancel">Start a cancellation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW REGISTRATION FORM -->
+    <section class="section" id="new">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">New registration</p>
+            <h2>Register a vehicle online</h2>
+            <p>Complete the full application and pay the registration fee. Your new registration number and expiry date are issued straight away.</p>
+          </div>
+        </div>
+        <form id="newForm" class="lookup reg-form" style="max-width:900px">
+          <div class="form-section">
+            <h3><span class="step-n">1</span>Owner details</h3>
+            <div class="form-row">
+              <div class="field"><label for="nFirst">First name <span class="req">*</span></label><input class="input" id="nFirst" name="firstName" autocomplete="given-name" required></div>
+              <div class="field"><label for="nLast">Last name <span class="req">*</span></label><input class="input" id="nLast" name="lastName" autocomplete="family-name" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nEmail">Email address <span class="req">*</span></label><input class="input" id="nEmail" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="nPhone">Phone number <span class="req">*</span></label><input class="input" id="nPhone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nDob">Date of birth <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="nDob" name="dob" type="date"></div>
+              <div class="field"><label for="nAddress">Residential address <span class="req">*</span></label><input class="input" id="nAddress" name="address" autocomplete="street-address" placeholder="Street, town, postcode" required></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span class="step-n">2</span>Vehicle details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="nType">Vehicle type <span class="req">*</span></label>
+                <select class="input" id="nType" name="type" required>
+                  <option value="Private car">Private car</option>
+                  <option value="Motorcycle">Motorcycle</option>
+                  <option value="Commercial utility">Commercial utility</option>
+                </select>
+              </div>
+              <div class="field"><label for="nYear">Build year <span class="req">*</span></label><input class="input" id="nYear" name="year" type="number" min="1900" max="2027" step="1" placeholder="e.g. 2022" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nMake">Make <span class="req">*</span></label><input class="input" id="nMake" name="make" placeholder="e.g. Wick Motors" required></div>
+              <div class="field"><label for="nModel">Model <span class="req">*</span></label><input class="input" id="nModel" name="model" placeholder="e.g. Alder" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nVariant">Variant <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="nVariant" name="variant" placeholder="e.g. Sedan"></div>
+              <div class="field"><label for="nColour">Colour <span class="req">*</span></label><input class="input" id="nColour" name="colour" placeholder="e.g. Fern Green" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nVin">VIN <span class="req">*</span></label><input class="input upper" id="nVin" name="vin" minlength="17" maxlength="17" pattern="[A-Za-z0-9]{17}" title="17 letters and numbers" placeholder="17 characters" required><div class="hint">17 letters and numbers, found on the windscreen or compliance plate.</div></div>
+              <div class="field"><label for="nEngine">Engine number <span class="req">*</span></label><input class="input upper" id="nEngine" name="engineNo" placeholder="e.g. ENG-482-22" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="nOdo">Odometer (km) <span class="req">*</span></label><input class="input" id="nOdo" name="odometer" type="number" min="0" step="1" placeholder="e.g. 12000" required></div>
+              <div class="field"><label for="nPrice">Purchase price (G$) <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="nPrice" name="purchasePrice" type="number" min="0" step="0.01" placeholder="e.g. 18500"></div>
+            </div>
+            <div class="field" style="max-width:340px"><label for="nPDate">Date of purchase <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="nPDate" name="purchaseDate" type="date"></div>
+          </div>
+
+          <div class="form-section">
+            <h3><span class="step-n">3</span>Registration period and fees</h3>
+            <div class="options" role="radiogroup" aria-label="Registration period">
+              <div class="option"><input type="radio" name="period" id="nPeriod12" value="12" checked><label for="nPeriod12"><strong>12 months — <span data-price="12">G$268.00</span></strong><span>Best value · one payment for the year</span></label></div>
+              <div class="option"><input type="radio" name="period" id="nPeriod6" value="6"><label for="nPeriod6"><strong>6 months — <span data-price="6">G$142.00</span></strong><span>Standard · renew twice a year</span></label></div>
+              <div class="option"><input type="radio" name="period" id="nPeriod3" value="3"><label for="nPeriod3"><strong>3 months — <span data-price="3">G$86.00</span></strong><span>Short term · pay smaller amounts more often</span></label></div>
+            </div>
+            <div class="field mt-2" style="max-width:420px">
+              <label for="nConcession">Concession</label>
+              <select class="input" id="nConcession" name="concession">
+                <option value="none">No concession</option>
+                <option value="seniors">Greenwick Seniors Card — 50% off</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check check-decl">
+            <input type="checkbox" id="nDecl" name="declaration" required>
+            <span>I declare that the information in this application is true and correct, that I own the vehicle, and that it will be kept in a roadworthy condition. I agree to the WickRoads <a href="help.html#terms">terms of use</a> and <a href="help.html#privacy">privacy notice</a>. <span class="req">*</span></span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Register and pay <span id="newTotal"></span></button>
+            <span class="total-note">Fees include the Greenwick road safety levy. Plates are posted in 5–7 business days.</span>
+          </div>
+        </form>
+        <div id="newResult" aria-live="polite" style="max-width:900px"></div>
+      </div>
+    </section>
+
+    <!-- TRANSFER FORM -->
+    <section class="section section-white" id="transfer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transfer</p>
+            <h2>Transfer a registration online</h2>
+            <p>Find the vehicle, enter the new owner's details, sign the seller declaration and pay the G$34.50 fee. The registration moves to the new owner straight away.</p>
+          </div>
+        </div>
+        <div class="lookup" id="transferFlow" style="max-width:900px">
+          <form id="transferLookup" class="lookup-row" novalidate>
+            <div class="field">
+              <label for="transferRego">Registration number</label>
+              <input class="input upper" id="transferRego" placeholder="e.g. GWX 482" maxlength="10" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Find vehicle</button>
+          </form>
+          <div class="demo-hint">Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button> (owner: Alex Greenwick) · <button type="button" class="demo-link" data-rego="GWC754">GWC 754</button></div>
+          <div id="transferVehicle" aria-live="polite"></div>
+
+          <form id="transferDetails" class="hide" style="margin-top:18px">
+            <div class="form-section">
+              <h3><span class="step-n">1</span>Sale or transfer details</h3>
+              <div class="form-row">
+                <div class="field"><label for="tDate">Date of sale or transfer <span class="req">*</span></label><input class="input" id="tDate" name="saleDate" type="date" required></div>
+                <div class="field">
+                  <label for="tRelation">Reason <span class="req">*</span></label>
+                  <select class="input" id="tRelation" name="relationship" required>
+                    <option value="sale">Sale</option>
+                    <option value="gift">Gift</option>
+                    <option value="family">Family transfer</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="tOdo">Odometer (km) <span class="req">*</span></label><input class="input" id="tOdo" name="odometer" type="number" min="0" step="1" required></div>
+                <div class="field"><label for="tPrice">Sale price (G$) <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="tPrice" name="salePrice" type="number" min="0" step="0.01" placeholder="e.g. 14000"></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-n">2</span>New owner details</h3>
+              <div class="form-row">
+                <div class="field"><label for="tFirst">First name <span class="req">*</span></label><input class="input" id="tFirst" name="newFirstName" autocomplete="off" required></div>
+                <div class="field"><label for="tLast">Last name <span class="req">*</span></label><input class="input" id="tLast" name="newLastName" autocomplete="off" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="tEmail">Email address <span class="req">*</span></label><input class="input" id="tEmail" name="newEmail" type="email" autocomplete="off" required></div>
+                <div class="field"><label for="tPhone">Phone number <span class="req">*</span></label><input class="input" id="tPhone" name="newPhone" type="tel" placeholder="04XX XXX XXX" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="tLicence">Driver licence number <span class="muted" style="font-weight:400">(optional)</span></label><input class="input upper" id="tLicence" name="newLicence" placeholder="GW-000-000" maxlength="12"></div>
+                <div class="field"><label for="tAddress">Residential address <span class="req">*</span></label><input class="input" id="tAddress" name="newAddress" autocomplete="off" placeholder="Street, town, postcode" required></div>
+              </div>
+            </div>
+
+            <label class="check check-decl">
+              <input type="checkbox" id="tDecl" name="declaration" required>
+              <span>Seller declaration: I am the registered owner (or authorised by the registered owner). I have sold or given the vehicle to the new owner named above, the details are true and correct, and I have told WickRoads about this sale to avoid liability for the new owner's driving. <span class="req">*</span></span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Pay G$34.50 and transfer</button>
+              <span class="total-note">The registration keeps its current expiry date.</span>
+            </div>
+          </form>
+          <div id="transferResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANCEL FORM -->
+    <section class="section" id="cancel">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cancel</p>
+            <h2>Cancel a registration online</h2>
+            <p>Take the vehicle off the register. Unused full months are refunded to your bank account, and you confirm that you will return the number plates.</p>
+          </div>
+        </div>
+        <div class="lookup" id="cancelFlow" style="max-width:900px">
+          <form id="cancelLookup" class="lookup-row" novalidate>
+            <div class="field">
+              <label for="cancelRego">Registration number</label>
+              <input class="input upper" id="cancelRego" placeholder="e.g. GWX 482" maxlength="10" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Find vehicle</button>
+          </form>
+          <div class="demo-hint">Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button> (current, refund applies) · <button type="button" class="demo-link" data-rego="GWV903">GWV 903</button> (expired, no refund)</div>
+          <div id="cancelVehicle" aria-live="polite"></div>
+
+          <form id="cancelDetails" class="hide" style="margin-top:18px">
+            <div class="form-section">
+              <h3><span class="step-n">1</span>Cancellation details</h3>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cReason">Reason for cancelling <span class="req">*</span></label>
+                  <select class="input" id="cReason" name="reason" required>
+                    <option value="sold">Vehicle sold</option>
+                    <option value="written_off">Written off or damaged</option>
+                    <option value="off_road">Off the road (stored or not in use)</option>
+                    <option value="stolen">Stolen (not recovered)</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field"><label for="cDate">Date vehicle came off the road <span class="req">*</span></label><input class="input" id="cDate" name="date" type="date" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="cOdo">Odometer (km) <span class="req">*</span></label><input class="input" id="cOdo" name="odometer" type="number" min="0" step="1" required></div>
+              </div>
+            </div>
+
+            <div class="form-section" id="cancelRefundBox">
+              <h3><span class="step-n">2</span>Refund bank account</h3>
+              <p class="small muted" id="cancelRefundNote" style="margin-bottom:12px"></p>
+              <div class="form-row">
+                <div class="field"><label for="cAccName">Account name <span class="req">*</span></label><input class="input" id="cAccName" name="refundName" autocomplete="off"></div>
+                <div class="field"><label for="cBsb">BSB <span class="req">*</span></label><input class="input" id="cBsb" name="bsb" inputmode="numeric" placeholder="e.g. 062-000" pattern="\d{3}-?\d{3}" title="6 digits, for example 062-000" maxlength="7"></div>
+              </div>
+              <div class="field" style="max-width:340px"><label for="cAcc">Account number <span class="req">*</span></label><input class="input" id="cAcc" name="accountNumber" inputmode="numeric" placeholder="6 to 10 digits" pattern="\d{6,10}" title="6 to 10 digits"></div>
+            </div>
+
+            <label class="check check-decl">
+              <input type="checkbox" id="cPlates" name="surrenderPlates" required>
+              <span>I will return the number plates to a WickRoads service centre within 14 days. I understand the vehicle must not be driven once cancelled. <span class="req">*</span></span>
+            </label>
+            <label class="check check-decl">
+              <input type="checkbox" id="cDecl" name="declaration" required>
+              <span>I declare that I am the registered owner (or authorised by them) and the details above are true and correct. <span class="req">*</span></span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-danger btn-lg" id="cancelSubmit">Cancel registration</button>
+              <span class="total-note">You will see your refund amount and reference straight away.</span>
+            </div>
+          </form>
+          <div id="cancelResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="section section-white" id="fees">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Fees and charges</p>
+            <h2>Registration fees</h2>
+            <p>Fees in Greenwick dollars (G$). Concessions of 50% apply for Greenwick Seniors Card holders.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Vehicle type</th><th class="num">3 months</th><th class="num">6 months</th><th class="num">12 months</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Private car</strong></td><td class="num">G$86.00</td><td class="num">G$142.00</td><td class="num">G$268.00</td><td class="muted">Includes the Greenwick road safety levy</td></tr>
+              <tr><td><strong>Motorcycle</strong></td><td class="num">G$48.00</td><td class="num">G$80.00</td><td class="num">G$148.00</td><td class="muted">Rider safety levy included</td></tr>
+              <tr><td><strong>Commercial utility</strong></td><td class="num">G$128.00</td><td class="num">G$220.00</td><td class="num">G$412.00</td><td class="muted">Goods-carrying vehicles up to 4.5 tonnes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted mt-2">Other charges: transfer G$34.50 · replacement certificate G$18.00 · custom plate from G$195.00 · late payment of a fine G$95.00.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

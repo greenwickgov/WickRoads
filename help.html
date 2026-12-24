@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help and contact | WickRoads</title>
+  <meta name="description" content="Contact WickRoads, visit a Greenwick service centre, and read answers to common questions about registrations, licences and fines.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="help">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Help &amp; contact</span></nav>
+        <p class="eyebrow">Help centre</p>
+        <h1>Help and contact</h1>
+        <p class="lede">Find an answer fast, send us a message, or visit a WickRoads service centre in Greenwick.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:30px">
+      <div class="container">
+        <div class="grid-sidebar">
+          <!-- CONTACT FORM -->
+          <div class="card">
+            <h2>Send us a message</h2>
+            <p class="muted small">We reply within 2 business days. Do not include card numbers or passwords.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field"><label for="cName">Your name <span class="req">*</span></label><input class="input" id="cName" autocomplete="name" placeholder="First and last name"></div>
+                <div class="field"><label for="cEmail">Email address <span class="req">*</span></label><input class="input" id="cEmail" type="email" autocomplete="email" placeholder="you@example.gw"></div>
+              </div>
+              <div class="field">
+                <label for="cTopic">What is it about?</label>
+                <select class="input" id="cTopic">
+                  <option>Registration</option>
+                  <option>Driver licence</option>
+                  <option>Fines and infringements</option>
+                  <option>My WickRoads account</option>
+                  <option>Roads and traffic</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field"><label for="cMsg">Your message <span class="req">*</span></label><textarea class="input" id="cMsg" placeholder="Tell us what you need help with. Include a registration or fine number if you have one."></textarea></div>
+              <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+            </form>
+            <div class="result" id="contactResult" aria-live="polite"></div>
+          </div>
+
+          <!-- CONTACT DETAILS -->
+          <div class="stack">
+            <div class="card">
+              <h3>Call WickRoads</h3>
+              <p class="small muted" style="margin-bottom:6px">Monday to Friday, 8 am – 6 pm Greenwick time</p>
+              <p style="font-size:20px;font-weight:700;color:var(--navy);margin-bottom:14px">1300 WICK (1300 9425)</p>
+              <h3>Service centres</h3>
+              <p class="small muted" style="margin-bottom:0"><strong style="color:var(--ink)">Wickford</strong><br>12 Cannery Street, Wickford<br>Mon–Fri 8:30 am – 5 pm</p>
+              <div class="divider"></div>
+              <p class="small muted" style="margin-bottom:0"><strong style="color:var(--ink)">Port Wexley</strong><br>4 Old Quay Parade, Port Wexley<br>Tue–Sat 9 am – 4 pm</p>
+            </div>
+            <div class="card-soft" id="scams">
+              <h3>Don't get scammed</h3>
+              <p class="small" style="margin-bottom:8px">WickRoads will never email or SMS you a link that asks you to verify your licence, registration or payment details.</p>
+              <ul class="list-bullets" style="margin-bottom:0">
+                <li>Only sign in through this website.</li>
+                <li>Check the address bar before you enter card details.</li>
+                <li>Report a suspicious message to WickRoads straight away.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Common questions</p>
+            <h2>Frequently asked questions</h2>
+          </div>
+        </div>
+        <div class="faq" style="max-width:820px">
+          <details open>
+            <summary>How do I check if my registration is current?</summary>
+            <div><p>Go to <a href="registrations.html#check">Check registration status</a> and enter your registration number. It is free and you do not need an account. You will see whether the registration is current, expired or cancelled, and when it expires.</p></div>
+          </details>
+          <details>
+            <summary>Can I renew my registration for 3 or 6 months?</summary>
+            <div><p>Yes. In <a href="registrations.html#renew">Renew your registration</a>, choose 3, 6 or 12 months. Short-term registrations cost more per month than a 12 month renewal. If your registration is still current, the new period starts when the current one ends.</p></div>
+          </details>
+          <details>
+            <summary>What happens if I drive with an expired registration?</summary>
+            <div><p>You can be fined G$925 and receive 0 demerit points. Your vehicle may also be impounded. Renew online before you drive. A cancelled registration cannot be renewed; the vehicle must be registered again.</p></div>
+          </details>
+          <details>
+            <summary>How do I pay a fine?</summary>
+            <div><p>Go to <a href="fines.html">Fines &amp; infringements</a> and search with the fine number or the vehicle registration number. Then choose <strong>Pay</strong> to pay by card, or <strong>Set up a payment plan</strong> to pay in 2 to 4 monthly instalments.</p></div>
+          </details>
+          <details>
+            <summary>Someone else was driving my car. What do I do?</summary>
+            <div><p>Search for the fine and choose <strong>Nominate another driver</strong>. You have 28 days from the notice date to nominate the person who was driving. The fine will be sent to them.</p></div>
+          </details>
+          <details>
+            <summary>How do I get my Ls in Greenwick?</summary>
+            <div><p>You must be at least 16. Prove your identity and address, pass an eyesight check and the Learner Permit Test, then pay G$32. See <a href="licences.html#learners">Learner permits</a> for the full steps.</p></div>
+          </details>
+          <details>
+            <summary>What is My WickRoads?</summary>
+            <div><p>My WickRoads is your free account. It keeps your vehicles, licence, fines and payment history together. <a href="register.html">Create an account</a> or <a href="login.html">sign in</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLICY -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card" id="privacy">
+            <h3>Privacy</h3>
+            <p class="small muted" style="margin-bottom:0">WickRoads collects only the details needed to run registration, licensing and fine services for Greenwick. The details you enter in an application or in My WickRoads are sent to the WickRoads register and used only to process your transaction. Card numbers are never stored.</p>
+          </div>
+          <div class="card" id="terms">
+            <h3>Terms of use</h3>
+            <p class="small muted" style="margin-bottom:0">This is the official online portal of WickRoads, the road and transport agency of the Micronation of Greenwick. Applications you submit online are recorded in the WickRoads register and are subject to Greenwick road transport law.</p>
+          </div>
+          <div class="card" id="accessibility">
+            <h3>Accessibility</h3>
+            <p class="small muted" style="margin-bottom:0">WickRoads aims to meet WCAG 2.2 AA. Pages use clear headings, strong colour contrast, keyboard-friendly controls and text that can be enlarged in your browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in to My WickRoads | WickRoads</title>
+  <meta name="description" content="Sign in to My WickRoads to manage your Greenwick vehicle registrations, driver licence, fines and payments.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <p class="eyebrow">WickRoads Accounts</p>
+        <h1>Sign in to My WickRoads</h1>
+        <p class="muted" style="margin-bottom:20px">Your account keeps your vehicles, licence, fines and payments in one place.</p>
+
+        <div class="demo-creds">
+          <strong>Sample account</strong><br>
+          Username <code>demo</code> or email <code>demo@wickroads.gw</code> · Password <code>greenwick</code><br>
+          <button type="button" id="fillDemo" style="background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:0;margin-top:4px;cursor:pointer">Fill in the sample details</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Username or email</label>
+            <input class="input" id="loginEmail" type="text" autocomplete="username" placeholder="Your username or email address">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+          </div>
+          <div class="error-text" id="loginError" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px">Sign in</button>
+        </form>
+
+        <hr class="divider">
+        <p class="center small muted" style="margin-bottom:0">New to WickRoads? <a href="register.html"><strong>Create a My WickRoads account</strong></a></p>
+      </div>
+
+      <aside class="auth-side">
+        <p class="eyebrow" style="color:#9fbcf5">My WickRoads account</p>
+        <h2>Everything you need, in one place</h2>
+        <p>Save time every time you deal with WickRoads online.</p>
+        <ul>
+          <li>Renew your registration for 3, 6 or 12 months</li>
+          <li>See your licence details and demerit points</li>
+          <li>Pay fines and track your payment history</li>
+          <li>Link all the vehicles registered in your name</li>
+          <li>Get notifications when renewals and payments are due</li>
+          <li>Update your phone and address details</li>
+        </ul>
+        <svg class="promo-art" viewBox="0 0 420 240" fill="none" aria-hidden="true" style="position:absolute;right:-40px;bottom:-30px">
+          <path d="M-20 250 C 90 190 130 120 280 96 C 350 84 390 60 430 20" stroke="#fff" stroke-width="52" stroke-linecap="round" opacity=".35"/>
+          <path d="M-20 250 C 90 190 130 120 280 96 C 350 84 390 60 430 20" stroke="#fff" stroke-width="4" stroke-dasharray="16 18" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/account.js" defer></script>
+</body>
+</html>

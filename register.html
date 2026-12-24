@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a My WickRoads account | WickRoads</title>
+  <meta name="description" content="Create a free My WickRoads account to manage your Greenwick registrations, licence, fines and payments online.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <p class="eyebrow">WickRoads Accounts</p>
+        <h1>Create a My WickRoads account</h1>
+        <p class="muted" style="margin-bottom:18px">It is free and takes about 2 minutes. You need a vehicle registered in your name, or a Greenwick driver licence, to link your records.</p>
+
+        <form id="registerForm" novalidate>
+          <h2 style="font-size:17px;margin-bottom:12px">Your details</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="regFirstName">First name <span class="req">*</span></label>
+              <input class="input" id="regFirstName" autocomplete="given-name" placeholder="First name">
+            </div>
+            <div class="field">
+              <label for="regLastName">Last name <span class="req">*</span></label>
+              <input class="input" id="regLastName" autocomplete="family-name" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="regUsername">Username <span class="req">*</span></label>
+              <input class="input" id="regUsername" autocomplete="username" placeholder="e.g. agreenwick" maxlength="20">
+              <div class="hint">3–20 characters: letters, numbers or underscore</div>
+            </div>
+            <div class="field">
+              <label for="regMobile">Mobile number</label>
+              <input class="input" id="regMobile" type="tel" autocomplete="tel" placeholder="04XX XXX XXX">
+            </div>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email address <span class="req">*</span></label>
+            <input class="input" id="regEmail" type="email" autocomplete="email" placeholder="you@example.gw">
+          </div>
+
+          <h2 style="font-size:17px;margin:6px 0 12px">Link your Greenwick records <span class="muted" style="font-weight:400;font-size:13.5px">(optional)</span></h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="regRego">Vehicle registration number</label>
+              <input class="input upper" id="regRego" placeholder="e.g. GWX 482" maxlength="10">
+              <div class="hint">Try GWX 482 (owned by Alex Greenwick)</div>
+            </div>
+            <div class="field">
+              <label for="regLicence">Driver licence number</label>
+              <input class="input upper" id="regLicence" placeholder="e.g. GW-582-914" maxlength="12">
+              <div class="hint">Must match your full name</div>
+            </div>
+          </div>
+
+          <h2 style="font-size:17px;margin:6px 0 12px">Account security</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="regPassword">Password <span class="req">*</span></label>
+              <input class="input" id="regPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+            </div>
+            <div class="field">
+              <label for="regPassword2">Confirm password <span class="req">*</span></label>
+              <input class="input" id="regPassword2" type="password" autocomplete="new-password" placeholder="Type it again">
+            </div>
+          </div>
+
+          <label class="check" style="margin:4px 0 16px">
+            <input type="checkbox" id="regAgree">
+            <span>I agree to the WickRoads <a href="help.html#terms">terms of use</a> and <a href="help.html#privacy">privacy notice</a>. <span class="req">*</span></span>
+          </label>
+
+          <div class="error-text" id="registerError" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px">Create account</button>
+        </form>
+
+        <hr class="divider">
+        <p class="center small muted" style="margin-bottom:0">Already have an account? <a href="login.html"><strong>Sign in to My WickRoads</strong></a></p>
+      </div>
+
+      <aside class="auth-side">
+        <p class="eyebrow" style="color:#9fbcf5">Why create an account?</p>
+        <h2>Do more with My WickRoads</h2>
+        <p>Manage every Greenwick road service from one dashboard.</p>
+        <ul>
+          <li>Pay and renew registrations in a few clicks</li>
+          <li>See licence status and demerit points</li>
+          <li>Pay fines and download receipts</li>
+          <li>Keep all your vehicles together</li>
+          <li>Get reminders before renewals are due</li>
+        </ul>
+        <svg class="promo-art" viewBox="0 0 420 240" fill="none" aria-hidden="true" style="position:absolute;right:-40px;bottom:-30px">
+          <path d="M-20 250 C 90 190 130 120 280 96 C 350 84 390 60 430 20" stroke="#fff" stroke-width="52" stroke-linecap="round" opacity=".35"/>
+          <path d="M-20 250 C 90 190 130 120 280 96 C 350 84 390 60 430 20" stroke="#fff" stroke-width="4" stroke-dasharray="16 18" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/account.js" defer></script>
+</body>
+</html>

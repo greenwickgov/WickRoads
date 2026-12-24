@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driver licences | WickRoads</title>
+  <meta name="description" content="Check, renew or replace a Greenwick driver licence, get your learner permit and convert an interstate or overseas licence.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="licences">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Licences</span></nav>
+        <p class="eyebrow">Driver licences</p>
+        <h1>Licences and learner permits</h1>
+        <p class="lede">Check, renew or replace your Greenwick driver licence. Get your Ls, move to your Ps, or convert a licence from somewhere else.</p>
+      </div>
+    </section>
+
+    <!-- CHECK + RENEW -->
+    <section class="section" id="check" style="padding-bottom:30px">
+      <div class="container">
+        <div class="grid-sidebar">
+          <div class="lookup" id="renew">
+            <h2 style="margin-bottom:6px">Check and manage your licence</h2>
+            <p class="muted small" style="margin-bottom:16px">Enter your Greenwick licence number to see your details, renew your licence or order a replacement card.</p>
+            <form id="licLookup" class="lookup-row" novalidate>
+              <div class="field">
+                <label for="licInput">Licence number</label>
+                <input class="input upper" id="licInput" placeholder="e.g. GW-582-914" maxlength="12" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Find licence</button>
+            </form>
+            <div class="demo-hint">Demo licences: <button type="button" class="demo-link" data-lic="GW-582-914">GW-582-914</button> (current) · <button type="button" class="demo-link" data-lic="GW-903-558">GW-903-558</button> (expired)</div>
+            <div class="result" id="licResult" aria-live="polite"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3>Licence fees</h3>
+              <dl class="kv">
+                <dt>Renew 5 years</dt><dd>G$210.00</dd>
+                <dt>Renew 10 years</dt><dd>G$360.00</dd>
+                <dt>Replacement card</dt><dd>G$38.00</dd>
+                <dt>Learner permit</dt><dd>G$32.00</dd>
+                <dt>Probationary licence</dt><dd>G$68.00</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Demerit points</h3>
+              <p class="small muted" style="margin:0">Learner and probationary drivers lose their licence at 5 points in 12 months. Full licence holders lose their licence at 12 points over 3 years.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNERS -->
+    <section class="section section-white" id="learners">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your driver's journey</p>
+            <h2>Getting your Ls and Ps</h2>
+            <p>Step by step, from your learner permit to your full licence.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+            <h3>How to get your Ls</h3>
+            <ul class="list-bullets">
+              <li>Be at least 16 years old.</li>
+              <li>Prove your identity and Greenwick address.</li>
+              <li>Pass an eyesight check and pay the G$32 fee.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 10h8M8 13.5h5"/></svg></span>
+            <h3>Learner Permit Test online</h3>
+            <ul class="list-bullets">
+              <li>Study the Greenwick Road Rules Handbook.</li>
+              <li>Take the 32-question test from home, on any device.</li>
+              <li>You need 26 correct answers to pass. One free retake.</li>
+            </ul>
+            <a class="btn btn-green btn-sm mt-2" href="help.html">Ask about the test</a>
+          </div>
+          <div class="card">
+            <span class="icon-bubble green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v2.5M19 16v2.5M3 15v-3l2-5h14l2 5v3h-2M3 15h18"/><circle cx="7.5" cy="15" r="1.6"/><circle cx="16.5" cy="15" r="1.6"/></svg></span>
+            <h3>Driving on your Ls and Ps</h3>
+            <ul class="list-bullets">
+              <li>Learners must log 120 hours of supervised driving, including 20 at night.</li>
+              <li>Probationary drivers hold their Ps for 3 years with a zero alcohol limit.</li>
+              <li>Both L and P plate holders must carry their licence when driving.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPLACE / CONVERT -->
+    <section class="section" id="replace">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <p class="eyebrow">Replace</p>
+            <h2>Lost, stolen or damaged licence</h2>
+            <p class="muted">If your Greenwick licence is lost, stolen or damaged, order a replacement card online. Your licence number stays the same and your new card number is issued straight away.</p>
+            <ul class="list-checks" style="margin-bottom:20px">
+              <li>Replacement card costs G$38.00</li>
+              <li>Posted to your registered address in 5–7 business days</li>
+              <li>Report a stolen licence to Greenwick Police first</li>
+            </ul>
+            <a class="btn btn-primary" href="#check">Order a replacement</a>
+          </div>
+          <div class="card" id="convert">
+            <p class="eyebrow">Convert</p>
+            <h2>Interstate or overseas licence</h2>
+            <p class="muted">Moving to Greenwick? You can drive on your current licence for 6 months, then you must convert it to a Greenwick licence.</p>
+            <ul class="list-checks" style="margin-bottom:20px">
+              <li>Bring your current licence and proof of Greenwick address</li>
+              <li>Pass an eyesight check at a service centre</li>
+              <li>Overseas licences may need a knowledge test or driving test</li>
+            </ul>
+            <a class="btn btn-outline" href="help.html">Book a conversion</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

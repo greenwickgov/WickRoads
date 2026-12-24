@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fines and infringements | WickRoads</title>
+  <meta name="description" content="Search for a Greenwick infringement notice, pay a fine, set up a payment plan or nominate another driver.">
+  <meta name="theme-color" content="#0c1633">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/w-mark-512.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="fines">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Fines &amp; infringements</span></nav>
+        <p class="eyebrow">Fines &amp; infringements</p>
+        <h1>Pay or manage a fine</h1>
+        <p class="lede">Search with a fine number or vehicle registration number. Pay in full, set up a payment plan, or nominate the driver who was responsible.</p>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="section" id="search" style="padding-bottom:30px">
+      <div class="container">
+        <div class="grid-sidebar">
+          <div class="lookup">
+            <h2 style="margin-bottom:6px">Find a fine</h2>
+            <p class="muted small" style="margin-bottom:16px">Enter the fine number from your infringement notice, or the vehicle registration number.</p>
+            <form id="fineLookup" class="lookup-row" novalidate>
+              <div class="field">
+                <label for="fineInput">Fine number or registration</label>
+                <input class="input" id="fineInput" placeholder="e.g. GW-84210 or GWX 482" maxlength="16" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">Search fines</button>
+            </form>
+            <div class="demo-hint">Try <button type="button" class="demo-chip" data-fine="GW-84210" style="background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:0">GW-84210</button> (unpaid) · <button type="button" class="demo-chip" data-fine="GW-77165" style="background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:0">GW-77165</button> (overdue) · <button type="button" class="demo-chip" data-fine="GWX 482" style="background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:0">GWX 482</button> (all fines for a vehicle)</div>
+            <div class="result" id="fineResult" aria-live="polite"></div>
+          </div>
+
+          <div class="stack">
+            <div class="card-soft">
+              <h3>Ways to pay</h3>
+              <ul class="list-checks">
+                <li>Pay by card online — instant receipt</li>
+                <li>Payment plan — 2 to 4 monthly instalments</li>
+                <li>Post or visit a service centre</li>
+              </ul>
+            </div>
+            <div class="card" id="plans">
+              <h3>Payment plans</h3>
+              <p class="small muted" style="margin-bottom:0">If you cannot pay a fine in full, search for the fine and choose <strong>Set up a payment plan</strong>. Instalments are monthly, with no interest or fees. A plan can be requested before or after the due date.</p>
+            </div>
+            <div class="card" id="nominate">
+              <h3>Nominate another driver</h3>
+              <p class="small muted" style="margin-bottom:0">You can nominate the driver responsible for an offence. Nominate within 28 days of the notice date. False nominations are an offence.</p>
+            </div>
+            <div class="card">
+              <h3>Request a review</h3>
+              <p class="small muted" style="margin-bottom:10px">Think a fine was issued in error? Ask for a review within 28 days.</p>
+              <a class="link-arrow" href="help.html">Contact WickRoads
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">About fines</p>
+            <h2>Penalties in Greenwick</h2>
+            <p>Common offences and the penalties that apply on Greenwick roads.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Offence</th><th>Code</th><th class="num">Fine</th><th class="num">Demerit points</th></tr></thead>
+            <tbody>
+              <tr><td>Exceeded the speed limit by 10 km/h or less</td><td>S-104</td><td class="num">G$385.00</td><td class="num">1</td></tr>
+              <tr><td>Failed to wear an approved motorcycle helmet</td><td>H-022</td><td class="num">G$320.00</td><td class="num">3</td></tr>
+              <tr><td>Used a mobile phone while driving</td><td>M-004</td><td class="num">G$560.00</td><td class="num">4</td></tr>
+              <tr><td>Driving an unregistered vehicle</td><td>U-010</td><td class="num">G$925.00</td><td class="num">0</td></tr>
+              <tr><td>Failed to obey a red traffic light</td><td>T-006</td><td class="num">G$495.00</td><td class="num">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted mt-2">A late payment fee of G$95.00 may apply to fines that are more than 28 days overdue. Fines can be paid by card, bank transfer, or in person at a WickRoads service centre.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

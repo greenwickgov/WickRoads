@@ -1,0 +1,15 @@
+{
+  "name": "wickroads-greenwick-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "WickRoads — the official registration, licences and fines portal of the Micronation of Greenwick. Node server + Turso (libSQL) database, no dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node server/seed.js",
+    "reset-db": "node server/seed.js --force"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
