@@ -808,7 +808,9 @@ const server = http.createServer(async (req, res) => {
   serveStatic(req, res, url);
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log("WickRoads server running at http://127.0.0.1:" + PORT);
+const HOST = process.env.HOST || "127.0.0.1";
+
+server.listen(PORT, HOST, () => {
+  console.log("WickRoads server running at http://" + HOST + ":" + PORT);
   console.log("Database:", process.env.TURSO_DATABASE_URL ? process.env.TURSO_DATABASE_URL : "(TURSO_DATABASE_URL not set)");
 });

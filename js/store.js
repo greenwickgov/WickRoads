@@ -17,7 +17,15 @@
     let data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok) {
-      const err = new Error((data && data.error) || "Something went wrong (" + res.status + "). Try again.");
+      let msg = data && data.error;
+      if (!msg) {
+        if (res.status === 405 || res.status === 404 || res.status === 501) {
+          msg = "The WickRoads server did not answer this request. Open the portal through the WickRoads Node server (npm start), not from static file hosting.";
+        } else {
+          msg = "Something went wrong (" + res.status + "). Try again.";
+        }
+      }
+      const err = new Error(msg);
       err.status = res.status;
       throw err;
     }
@@ -28,7 +36,7 @@
 
   function money(n, decimals) {
     const d = decimals === undefined ? 2 : decimals;
-    return "G$" + Number(n).toLocaleString("en-AU", { minimumFractionDigits: d, maximumFractionDigits: d });
+    return "G$" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   function fmtDate(iso) {
     if (!iso) return "—";
@@ -106,6 +114,13 @@
 
     /* contact */
     sendMessage: function (data) { return request("POST", "/api/contact", data); },
+
+    /* staff (admin) */
+    adminMe: function () { return request("GET", "/api/admin/me"); },
+    adminLogin: function (email, password) { return request("POST", "/api/admin/login", { email: email, password: password }); },
+    adminLogout: function () { return request("POST", "/api/admin/logout"); },
+    adminFines: function () { return request("GET", "/api/admin/fines"); },
+    issueFine: function (data) { return request("POST", "/api/admin/fines", data); },
 
     /* helpers */
     money: money, fmtDate: fmtDate, todayISO: todayISO, addMonths: addMonths, fullMonthsBetween: fullMonthsBetween,

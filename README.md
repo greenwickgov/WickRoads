@@ -22,9 +22,13 @@ government portal (<https://greenwickgov.github.io/greenwick-parliament/>) and t
 - Head of State: His Majesty King Ashton I. Head of Government: Prime Minister Hon Sean Mannix MP.
 - Transport: the National Rail Line links all three states; Elderview Civic Airport serves the capital.
 
-Place names in sample data, road alerts and service centres use these real Greenwick places
-(Clearwater, Northbridge, Elderview, Oakridge, Kingsport). Sample fines and fees are portal
-examples, not government figures.
+Place names in road alerts, service centres and form examples use these real Greenwick places
+(Clearwater, Northbridge, Elderview, Oakridge, Kingsport). Fees and fine amounts are portal
+settings, not published government figures.
+
+The register starts empty: there are no sample or demo accounts, vehicles, licences or fines.
+Users create their own accounts on the Create account page, and staff issue fines from the
+staff page (`admin.html`).
 
 The site is plain HTML, CSS and JavaScript served by a small zero-dependency Node server
 (`server.js`). All records live in a **Turso (libSQL)** database, reached through its HTTP API.
@@ -57,7 +61,7 @@ Browser (HTML/CSS/JS)  ──/api/*──>  server.js (Node)  ──/v2/pipeline
 - `server/turso.js` is a small hand-written client for the Turso HTTP pipeline API.
 - `server/schema.sql` defines the tables: `users`, `sessions`, `vehicles`, `licences`, `fines`,
   `payments`, `applications`, `messages`, `notifications`.
-- `server/seed.js` creates the schema and the sample records.
+- `server/seed.js` creates the schema and the staff account. It adds no users or records.
 - Accounts use scrypt password hashes and cookie sessions (`wr_session`, HttpOnly, SameSite=Lax).
 - The frontend calls the API with `js/store.js`; `js/app.js` holds the page logic and the full
   application forms; `js/account.js` holds sign in, registration and the dashboard.
@@ -88,11 +92,12 @@ Requirements: Node.js 18 or newer (no `npm install` needed) and a Turso database
    - `TURSO_DATABASE_URL` — the database URL, e.g. `libsql://<db>-<org>.aws-ap-southeast-2.turso.io`
    - `TURSO_AUTH_TOKEN` — a read & write token from the Turso dashboard
    - `PORT` — the local port (default `8127`)
-2. Create the tables and sample records: `npm run init-db` (`node server/seed.js`)
+2. Create the tables and the staff account: `npm run init-db` (`node server/seed.js`)
 3. Start the server: `npm start` (`node server.js`)
 4. Open <http://127.0.0.1:8127/>
 
-Other scripts: `npm run reset-db` drops every table and seeds the sample records again.
+Other scripts: `npm run reset-db` drops every table (all accounts, vehicles, licences, fines and
+payments) and creates the empty schema and staff account again.
 
 ### Staff account (issue fines)
 
@@ -105,16 +110,8 @@ and the due date. The server issues the next free `GW-#####` fine number. If the
 a linked My WickRoads account, the new notice and a notification appear in their dashboard at once.
 Anyone can then find the fine on the Fines page by its fine number or registration.
 
-`seed.js` only adds sample data when the `users` table is empty, so it is safe to run on an
-existing database. Use `--force` only when you want to wipe all records.
-
-### Sample records
-
-- Account: username `demo` (or email `demo@wickroads.gw`), password `greenwick`
-- Registrations: `GWX 482` (current), `GWT 017` (current), `GWC 754` (current),
-  `GWV 903` (expired), `GWN 226` (cancelled)
-- Licences: `GW-582-914` (current), `GW-117-306` (current), `GW-903-558` (expired)
-- Fines: `GW-84210` (unpaid), `GW-77165` (overdue), `GW-69004` (unpaid), `GW-51232` (paid)
+`seed.js` never adds users or records. It creates missing tables and the staff account only,
+so it is safe to run on an existing database. Use `--force` only when you want to wipe all records.
 
 The card step accepts a test card such as `4242 4242 4242 4242` (any name, any future
 expiry, any 3-digit security code). Card details are not sent to or stored on the server.
@@ -137,17 +134,33 @@ gh repo create wickroads --public --source=. --push
 `.gitignore` excludes `.env` (your Turso token), `node_modules/` and log files. Never commit
 your token.
 
-**Hosting with Node** (for example Render, Railway or Fly.io):
+### Hosting (important: not GitHub Pages)
 
-1. Push the repository to GitHub and create a new web service from it.
-2. Build command: none. Start command: `npm start`.
-3. Add the environment variables `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (and `PORT` if the
-   host asks for it). Most hosts set `PORT` themselves; the server reads it from the environment.
-4. Run `npm run init-db` once (locally or from the host's shell) if the database is new.
+GitHub Pages only sends files. It cannot run `server.js`. On GitHub Pages every form and sign-in
+(`POST /api/...`) answers with HTTP 405 and the page shows "Something went wrong (405)".
 
-The server listens on `127.0.0.1` by default via the `PORT` setting; put it behind the host's
-HTTPS proxy. To rotate access, create a new token in the Turso dashboard and update
-`TURSO_AUTH_TOKEN`, or use "Invalidate All Tokens" on the database page.
+Use a Node host for the whole portal (pages plus API). The repository must have **the contents of
+this folder at the repo root** (`index.html`, `js/`, `css/`, `assets/`, `server.js`, `server/`,
+`package.json`, `render.yaml`). Delete old loose copies of `app.js`, `store.js`, `server.js`
+and similar files at the repo root if they are there.
+
+**Render (free plan), with the included `render.yaml`:**
+
+1. Push the repository to GitHub.
+2. In Render: **New → Blueprint**, pick the repository. Render reads `render.yaml`.
+3. Enter the values for `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_EMAIL` and
+   `ADMIN_PASSWORD` when Render asks. `HOST=0.0.0.0` is already set in `render.yaml`.
+4. Deploy. The build runs `npm run init-db`, which creates missing tables and the staff account
+   but adds no users or records. The portal is then at `https://<service>.onrender.com`.
+
+The free plan sleeps after 15 minutes without visitors, so the first load can take about a minute.
+For other Node hosts: build command `npm run init-db` (or run it once yourself), start command
+`npm start`, and `HOST=0.0.0.0` if the host requires an outside-facing address.
+`PORT` is set by the host; the server reads it from the environment. The server listens on
+`127.0.0.1` by default locally.
+
+To rotate access, create a new token in the Turso dashboard and update `TURSO_AUTH_TOKEN`, or
+use "Invalidate All Tokens" on the database page.
 
 ## Structure
 
@@ -167,8 +180,9 @@ server.js                Node server: static site + JSON API
 server/turso.js          minimal Turso (libSQL HTTP pipeline) client
 server/env.js            .env loader
 server/schema.sql        database schema
-server/seed.js           schema + sample records
+server/seed.js           schema + staff account (no sample data)
 package.json             scripts (start, init-db, reset-db)
+render.yaml              Render blueprint (free Node web service)
 .env.example             environment variable template
 ```
 

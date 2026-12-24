@@ -78,7 +78,7 @@
       '<p><strong>Be aware of scams.</strong> WickRoads will never email or SMS you to verify personal or payment details. Only sign in through this website.</p>' +
       '<a href="help.html#scams">Don\'t get scammed</a></div></div>' +
       '<header class="site-header"><div class="container header-row">' +
-      '<a class="brand" href="index.html" aria-label="WickRoads home"><img src="assets/logo-horizontal.png" alt="WickRoads — official portal of the Micronation of Greenwick"></a>' +
+      '<a class="brand" href="index.html" aria-label="WickRoads home"><img src="assets/logo-horizontal.png" alt="WickRoads — official portal of the Commonwealth of Greenwick"></a>' +
       '<div class="header-tools">' +
       '<form class="search" id="siteSearch" role="search" autocomplete="off">' +
       '<div class="search-box">' + icon.search + '<input id="searchInput" type="search" placeholder="Search WickRoads" aria-label="Search WickRoads" aria-expanded="false"></div>' +
@@ -148,7 +148,7 @@
       '<footer class="site-footer"><div class="container">' +
       '<div class="footer-top">' +
       '<div><a class="footer-brand" href="index.html" aria-label="WickRoads home"><img src="assets/logo-horizontal-white.png" alt="WickRoads"></a>' +
-      '<p>The official road, registration and licensing portal of the Micronation of Greenwick. A service of the Greenwick Government.</p></div>' +
+      '<p>The official road, registration and licensing portal of the Commonwealth of Greenwick. A service of the Government of the Commonwealth of Greenwick.</p></div>' +
       col("Registrations", [["Check registration status", "registrations.html#check"], ["Renew your registration", "registrations.html#renew"], ["Register a new vehicle", "registrations.html#new"], ["Transfer a vehicle", "registrations.html#transfer"], ["Cancel a registration", "registrations.html#cancel"]]) +
       col("Licences", [["Check licence status", "licences.html#check"], ["Renew your licence", "licences.html#renew"], ["Replace your licence", "licences.html#replace"], ["Learner permits", "licences.html#learners"]]) +
       col("Fines & payments", [["Pay a fine", "fines.html"], ["Search fines", "fines.html#search"], ["Payment plans", "fines.html#plans"], ["Nominate a driver", "fines.html#nominate"]]) +
@@ -205,7 +205,7 @@
       '<div class="modal-summary">' + rows +
       '<div class="sum-row sum-total"><span>' + esc(opts.total || "Total to pay") + '</span><span>' + esc(S.money(opts.amount)) + '</span></div></div>' +
       '<form id="payForm" novalidate>' +
-      '<div class="field"><label for="payName">Name on card</label><input class="input" id="payName" autocomplete="cc-name" placeholder="e.g. Alex Greenwick"><div class="error-text" id="errName">Enter the name on the card.</div></div>' +
+      '<div class="field"><label for="payName">Name on card</label><input class="input" id="payName" autocomplete="cc-name" placeholder="Name as shown on the card"><div class="error-text" id="errName">Enter the name on the card.</div></div>' +
       '<div class="field"><label for="payCard">Card number</label><input class="input" id="payCard" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19"><div class="error-text" id="errCard">Enter a 16-digit card number.</div></div>' +
       '<div class="form-row"><div class="field"><label for="payExp">Expiry (MM/YY)</label><input class="input" id="payExp" inputmode="numeric" autocomplete="cc-exp" placeholder="12/29" maxlength="5"><div class="error-text" id="errExp">Enter a valid future expiry.</div></div>' +
       '<div class="field"><label for="payCvc">Security code</label><input class="input" id="payCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"><div class="error-text" id="errCvc">Enter 3 or 4 digits.</div></div></div>' +
@@ -229,7 +229,7 @@
       expEl.value = d;
     });
     document.getElementById("fillTest").addEventListener("click", () => {
-      document.getElementById("payName").value = (window.Wick.user && window.Wick.user.name) || "Alex Greenwick";
+      document.getElementById("payName").value = (window.Wick.user && window.Wick.user.name) || "";
       cardEl.value = "4242 4242 4242 4242";
       expEl.value = "12/29";
       document.getElementById("payCvc").value = "123";

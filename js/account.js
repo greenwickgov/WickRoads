@@ -41,12 +41,6 @@
         btn.disabled = false; btn.textContent = "Sign in";
       }
     });
-    const fill = qs("#fillDemo");
-    if (fill) fill.addEventListener("click", () => {
-      qs("#loginEmail").value = "demo";
-      qs("#loginPassword").value = "greenwick";
-      err.classList.remove("show");
-    });
   }
 
   /* ---------- create account ---------- */

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wickroads
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run init-db
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

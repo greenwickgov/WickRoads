@@ -69,20 +69,6 @@
       '</dl>';
   }
 
-  function bindDemoLinks(root, selector) {
-    qsa(".demo-link[data-rego]", root).forEach(btn => {
-      if (btn.dataset.bound) return;
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => {
-        const input = qs(selector);
-        if (!input) return;
-        input.value = btn.dataset.rego;
-        const form = input.closest("form");
-        if (form && form.requestSubmit) form.requestSubmit();
-      });
-    });
-  }
-
   function initRegistrations() {
     setTodayMax();
 
@@ -96,8 +82,7 @@
         let v;
         try { v = await S.findVehicle(key); } catch (e) { formError(out, e); return; }
         if (!v) {
-          out.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the registration number on the renewal notice or the number plate. Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button>.</p>');
-          bindDemoLinks(out, "#regoInput");
+          out.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the registration number on the renewal notice or the number plate.</p>');
           return;
         }
         input.value = v.rego;
@@ -122,7 +107,6 @@
         if (!k) { out.innerHTML = notice("warn", "Enter a registration number first."); return; }
         run(k);
       });
-      bindDemoLinks(checkForm.parentElement, "#regoInput");
     }
 
     /* ---------- 2. renewal flow ---------- */
@@ -230,7 +214,7 @@
         if (!v) {
           form.classList.add("hide");
           body.innerHTML = '<div class="card">' + notice("warn",
-            '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the number and try again. Sample registrations: GWX 482 (current), GWT 017 (current), GWC 754 (current), GWV 903 (expired), GWN 226 (cancelled).</p>') +
+            '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the registration number on the renewal notice or the number plate and try again.</p>') +
             '<button type="button" class="btn btn-ghost mt-2" id="tryAgain">Try another number</button></div>';
           qs("#tryAgain", body).addEventListener("click", renderSearch);
           return;
@@ -246,7 +230,6 @@
         renderPeriod(v);
       });
 
-      bindDemoLinks(renewRoot, "#renewRego");
       setSteps(0, 0);
 
       const pre = new URLSearchParams(window.location.search).get("rego");
@@ -299,7 +282,7 @@
             ["Vehicle", d.year + " " + d.make + " " + d.model + (d.variant ? " " + d.variant : "")],
             ["Type", d.type],
             ["Registration period", period + " months"],
-            ["Concession", d.concession === "seniors" ? "Greenwick Seniors Card (−50%)" : "None"],
+            ["Concession", d.concession === "seniors" ? "Greenwick Seniors Concession (−50%)" : "None"],
             ["Expires", S.fmtDate(expiryPreview)]
           ],
           amount: price,
@@ -360,8 +343,7 @@
         try { veh = await S.findVehicle(key); } catch (err) { formError(vehicleBox, err); return; }
         if (!veh) {
           details.classList.add("hide");
-          vehicleBox.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button>.</p>');
-          bindDemoLinks(vehicleBox, "#transferRego");
+          vehicleBox.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the registration number and try again.</p>');
           return;
         }
         regoInput.value = veh.rego;
@@ -378,7 +360,6 @@
         if (!details.elements.odometer.value) details.elements.odometer.value = veh.odometer !== null && veh.odometer !== undefined ? veh.odometer : "";
         details.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
-      bindDemoLinks(transferFlow, "#transferRego");
 
       details.addEventListener("submit", e => {
         e.preventDefault();
@@ -461,8 +442,7 @@
         try { veh = await S.findVehicle(key); } catch (err) { formError(vehicleBox, err); return; }
         if (!veh) {
           details.classList.add("hide");
-          vehicleBox.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Try <button type="button" class="demo-link" data-rego="GWX482">GWX 482</button> or <button type="button" class="demo-link" data-rego="GWV903">GWV 903</button>.</p>');
-          bindDemoLinks(vehicleBox, "#cancelRego");
+          vehicleBox.innerHTML = notice("warn", '<strong>No registration found for “' + esc(key) + '”.</strong><p>Check the registration number and try again.</p>');
           return;
         }
         regoInput.value = veh.rego;
@@ -488,7 +468,6 @@
         if (!details.elements.odometer.value) details.elements.odometer.value = veh.odometer !== null && veh.odometer !== undefined ? veh.odometer : "";
         details.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
-      bindDemoLinks(cancelFlow, "#cancelRego");
 
       details.addEventListener("submit", async e => {
         e.preventDefault();
@@ -599,21 +578,12 @@
       });
     }
 
-    function bindLicDemo(root) {
-      qsa(".demo-link[data-lic]", root || document).forEach(btn => {
-        if (btn.dataset.bound) return;
-        btn.dataset.bound = "1";
-        btn.addEventListener("click", () => { input.value = btn.dataset.lic; if (form.requestSubmit) form.requestSubmit(); });
-      });
-    }
-
     async function run(key) {
       out.innerHTML = '<p class="muted small">Checking the licence register…</p>';
       let l;
       try { l = await S.findLicence(key); } catch (err) { formError(out, err); return; }
       if (!l) {
-        out.innerHTML = notice("warn", '<strong>No licence found for “' + esc(key) + '”.</strong><p>Check the licence number on your card or renewal notice. Try <button type="button" class="demo-link" data-lic="GW-582-914">GW-582-914</button>.</p>');
-        bindLicDemo(out);
+        out.innerHTML = notice("warn", '<strong>No licence found for “' + esc(key) + '”.</strong><p>Check the licence number on your card or renewal notice and try again.</p>');
         return;
       }
       input.value = l.licence;
@@ -627,7 +597,6 @@
       if (!key) { out.innerHTML = notice("warn", "Enter a licence number first."); return; }
       run(key);
     });
-    bindLicDemo(form.parentElement);
     const pre = new URLSearchParams(window.location.search).get("licence");
     if (pre) { input.value = pre; run(pre); }
   }
@@ -792,21 +761,12 @@
       let list;
       try { list = await S.searchFines(raw); } catch (err) { formError(out, err); return; }
       if (!list.length) {
-        out.innerHTML = notice("warn", '<strong>No fine found for “' + esc(raw) + '”.</strong><p>Check the fine number at the top of your infringement notice, or search with the vehicle registration number. Try <button type="button" class="demo-link" data-fine="GW-84210">GW-84210</button> or rego <button type="button" class="demo-link" data-fine="GWX 482">GWX 482</button>.</p>');
-        bindFineDemo();
+        out.innerHTML = notice("warn", '<strong>No fine found for “' + esc(raw) + '”.</strong><p>Check the fine number at the top of your infringement notice, or search with the vehicle registration number.</p>');
         return;
       }
       const byId = list.length === 1 && list[0].id === S.normalizeFine(raw);
       showFines(list, byId ? "Fine " + list[0].id : list.length + " fine" + (list.length === 1 ? "" : "s") + " for " + list[0].rego);
       qs(".fine-card", out).scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function bindFineDemo() {
-      qsa(".demo-link[data-fine]", out).forEach(btn => {
-        if (btn.dataset.bound) return;
-        btn.dataset.bound = "1";
-        btn.addEventListener("click", () => { input.value = btn.dataset.fine; if (form.requestSubmit) form.requestSubmit(); });
-      });
     }
 
     function render() {
@@ -820,9 +780,6 @@
       if (!raw) { out.innerHTML = notice("warn", "Enter a fine number or vehicle registration number."); return; }
       run(raw);
     });
-    bindFineDemo();
-    qsa(".demo-chip[data-fine]", document).forEach(btn => btn.addEventListener("click", () => { input.value = btn.dataset.fine; if (form.requestSubmit) form.requestSubmit(); }));
-
     const pre = new URLSearchParams(window.location.search).get("fine");
     if (pre) { input.value = pre; run(pre); }
   }

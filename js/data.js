@@ -1,8 +1,9 @@
 /* WickRoads public data: fee tables (for display and live totals) and road alerts.
-   Accounts, vehicles, licences, fines and payments live in the Turso database and are fetched from /api. */
+   Greenwick facts follow the Commonwealth of Greenwick: capital Elderview; states Eldermoor, Westmarch and Northwell.
+   Accounts, vehicles, licences, fines and payments are stored in the Turso database and fetched from /api. */
 window.WICK_DATA = {
   agency: "WickRoads",
-  country: "Micronation of Greenwick",
+  country: "Commonwealth of Greenwick",
   currency: "G$",
 
   regoFees: {
@@ -20,16 +21,16 @@ window.WICK_DATA = {
 
   roadAlerts: [
     {
-      level: "red", label: "Road closed", title: "Central Bridge, Wickford",
-      detail: "Closed both ways until 6 pm for bridge deck repairs. Use Ferry Lane or the North Ring."
+      level: "red", label: "Road closed", title: "Clearwater Coast Road, Clearwater",
+      detail: "Closed both ways until 6 pm for sea wall repairs. Use Oakridge Road and the Elderview Parkway instead."
     },
     {
-      level: "amber", label: "Delays", title: "Meadowbank Highway, East Fen",
-      detail: "30 minute delays westbound after a fallen tree. One lane is open under traffic control."
+      level: "amber", label: "Delays", title: "Northern Ranges Highway near Northbridge",
+      detail: "30 minute delays northbound after a landslip. One lane is open under traffic control."
     },
     {
-      level: "blue", label: "Roadworks", title: "Old Quay Parade, Port Wexley",
-      detail: "Night works 8 pm – 5 am until 12 January. Speed limit reduced to 40 km/h."
+      level: "blue", label: "Roadworks", title: "Kingsport Road, Northbridge",
+      detail: "Night works 8 pm – 5 am until 12 January. Speed limit reduced to 40 km/h through the works."
     }
   ]
 };
